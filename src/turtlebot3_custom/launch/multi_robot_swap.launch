@@ -1,0 +1,56 @@
+<launch>
+  <arg name="model" default="waffle_pi"/>
+  <arg name="num_robots" default="4"/>
+  <arg name="radius" default="3.0"/>
+  
+  <!-- 启动Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find turtlebot3_gazebo)/worlds/empty.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+  
+  <!-- 生成4个均匀分布在圆周上的机器人 -->
+  <group ns="robot_1">
+    <include file="$(find turtlebot3_custom)/launch/one_robot.launch">
+      <arg name="model" value="$(arg model)"/>
+      <arg name="robot_name" value="robot_1"/>
+      <arg name="x" value="$(arg radius)"/>
+      <arg name="y" value="0"/>
+      <arg name="yaw" value="3.14"/>
+    </include>
+  </group>
+  
+  <group ns="robot_2">
+    <include file="$(find turtlebot3_custom)/launch/one_robot.launch">
+      <arg name="model" value="$(arg model)"/>
+      <arg name="robot_name" value="robot_2"/>
+      <arg name="x" value="0"/>
+      <arg name="y" value="$(arg radius)"/>
+      <arg name="yaw" value="-1.57"/>
+    </include>
+  </group>
+  
+  <group ns="robot_3">
+    <include file="$(find turtlebot3_custom)/launch/one_robot.launch">
+      <arg name="model" value="$(arg model)"/>
+      <arg name="robot_name" value="robot_3"/>
+      <arg name="x" value="-$(arg radius)"/>
+      <arg name="y" value="0"/>
+      <arg name="yaw" value="0.0"/>
+    </include>
+  </group>
+  
+  <group ns="robot_4">
+    <include file="$(find turtlebot3_custom)/launch/one_robot.launch">
+      <arg name="model" value="$(arg model)"/>
+      <arg name="robot_name" value="robot_4"/>
+      <arg name="x" value="0"/>
+      <arg name="y" value="-$(arg radius)"/>
+      <arg name="yaw" value="1.57"/>
+    </include>
+  </group>
+</launch>

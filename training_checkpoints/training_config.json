@@ -1,0 +1,15 @@
+{
+    "num_robots": 4,
+    "num_iterations": 1000,
+    "num_steps": 1024,
+    "pi_learning_rate": 0.0003,
+    "v_learning_rate": 0.001,
+    "gamma": 0.99,
+    "clip_epsilon": 0.2,
+    "entropy_coef": 0.01,
+    "ppo_epochs": 4,
+    "mini_batch_size": 64,
+    "max_grad_norm": 0.5,
+    "device": "cuda",
+    "checkpoint_dir": "training_checkpoints"
+}

@@ -1,0 +1,7 @@
+set(turtlebot3_custom_SETUP_PY_SETUP_MODULE "distutils.core")
+set(turtlebot3_custom_SETUP_PY_VERSION "0.0.0")
+set(turtlebot3_custom_SETUP_PY_SCRIPTS "")
+set(turtlebot3_custom_SETUP_PY_PACKAGES "turtlebot3_custom")
+set(turtlebot3_custom_SETUP_PY_PACKAGE_DIRS "./turtlebot3_custom")
+set(turtlebot3_custom_SETUP_PY_MODULES "")
+set(turtlebot3_custom_SETUP_PY_MODULE_DIRS "")
